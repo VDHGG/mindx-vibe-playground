@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #05080f;
+  --color-panel: #0b1220;
+  --color-hud: #5cf0ff;
+  --color-hud-dim: #22d3ee;
+  --color-blaze: #ff8a1f;
+  --color-blaze-deep: #f97316;
+  --color-alert: #ff4d6d;
+  --color-ok: #4ade80;
+  --color-mist: #f8fafc;
+  --color-ink: #f8fafc;
+  --color-sky: #5cf0ff;
+  --color-sky-soft: #a5f3fc;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-mono: "VT323", ui-monospace, monospace;
+  --font-display: "Press Start 2P", ui-monospace, monospace;
+  --font-body: "VT323", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body-loaded), var(--font-body);
+  color: var(--color-mist);
+  background: var(--color-void);
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel-loaded), var(--font-pixel);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.font-mono-hud {
+  font-family: var(--font-body-loaded), var(--font-mono);
+}
+
+.font-display {
+  font-family: var(--font-pixel-loaded), var(--font-pixel);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.scanlines {
+  position: relative;
+}
+
+.scanlines::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(0, 0, 0, 0.08) 3px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  opacity: 0.2;
+  z-index: 20;
+}
+
+.hud-panel {
+  background: rgba(11, 18, 32, 0.95);
+  border: 1px solid rgba(92, 240, 255, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(92, 240, 255, 0.12),
+    0 0 28px rgba(92, 240, 255, 0.12),
+    inset 0 0 40px rgba(92, 240, 255, 0.04);
+}
+
+.hud-glow {
+  text-shadow: 0 0 10px rgba(92, 240, 255, 0.75);
+}
+
+.arcade-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(92, 240, 255, 0.16), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 80%, rgba(255, 138, 31, 0.14), transparent 50%),
+    radial-gradient(ellipse 40% 30% at 0% 60%, rgba(92, 240, 255, 0.08), transparent 45%),
+    linear-gradient(180deg, #05080f 0%, #0a1220 50%, #05080f 100%);
+}
+
+.stage-card {
+  background: rgba(11, 18, 32, 0.92);
+  border: 1px solid rgba(92, 240, 255, 0.35);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.stage-card:hover {
+  border-color: rgba(92, 240, 255, 0.85);
+  box-shadow: 0 0 24px rgba(92, 240, 255, 0.2);
+}
+
+.btn-arcade {
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+.btn-arcade:focus-visible {
+  outline: 2px solid #5cf0ff;
+  outline-offset: 2px;
+}
+
+/* High-contrast action buttons */
+.btn-solid {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  transition: background-color 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.btn-solid:focus-visible {
+  outline: 2px solid #5cf0ff;
+  outline-offset: 2px;
+}
+
+.btn-cyan {
+  background: #5cf0ff;
+  color: #05080f;
+  box-shadow: 0 0 16px rgba(92, 240, 255, 0.35);
+}
+
+.btn-cyan:hover {
+  background: #a5f3fc;
+  box-shadow: 0 0 22px rgba(92, 240, 255, 0.5);
+}
+
+.btn-orange {
+  background: #ff8a1f;
+  color: #05080f;
+  box-shadow: 0 0 16px rgba(255, 138, 31, 0.35);
+}
+
+.btn-orange:hover {
+  background: #fdba74;
+  box-shadow: 0 0 22px rgba(255, 138, 31, 0.5);
+}
+
+.btn-ghost {
+  background: #0b1220;
+  color: #f8fafc;
+  border: 2px solid rgba(92, 240, 255, 0.55);
+}
+
+.btn-ghost:hover {
+  border-color: #5cf0ff;
+  background: rgba(92, 240, 255, 0.12);
+  color: #fff;
+}
+
+.playfield-frame {
+  border: 2px solid rgba(92, 240, 255, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(255, 138, 31, 0.25),
+    0 0 40px rgba(92, 240, 255, 0.18),
+    inset 0 0 60px rgba(0, 0, 0, 0.35);
+  background: #020617;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .stage-card:hover {
+    transform: none;
+  }
+}
